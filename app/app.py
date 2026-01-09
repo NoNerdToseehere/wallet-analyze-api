@@ -10,10 +10,14 @@ app = FastAPI()
 # CORS middleware - allows frontend to communicate with this API
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allows all origins (for development)
+    allow_origins=[
+        "https://ox-analyze.lovable.app",  # Production frontend
+        "http://localhost:5173",            # Local development
+        "http://localhost:3000",            # Local development alt
+    ],
     allow_credentials=True,
-    allow_methods=["*"],  # Allows all HTTP methods (GET, POST, etc.)
-    allow_headers=["*"],  # Allows all headers
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 @app.get("/analyze/{address}")
