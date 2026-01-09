@@ -1,8 +1,8 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from etherscanapi import etherscan_raw_data
-from zapper import zapper
-from analysis import analyze_top_counterparties, calculate_flow_metrics, extract_portfolio_data, first_transaction, last_transaction
+from app.etherscanapi import etherscan_raw_data
+from app.zapper import zapper
+from app.analysis import analyze_top_counterparties, calculate_flow_metrics, extract_portfolio_data, first_transaction, last_transaction
 
 app = FastAPI()
 
