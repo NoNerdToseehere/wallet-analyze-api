@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.etherscanapi import etherscan_raw_data
 from app.zapper import zapper
 from app.analysis import analyze_top_counterparties, calculate_flow_metrics, extract_portfolio_data, first_transaction, last_transaction
+import traceback
 
 app = FastAPI()
 
@@ -44,6 +45,8 @@ async def analyze_wallet(address: str):
         }
     
     except Exception as e:
+        print(f"ERROR: {str(e)}")
+        print(traceback.format_exc())
         raise HTTPException(status_code=500, detail=str(e))
     
     finally:
